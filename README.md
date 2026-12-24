@@ -12,8 +12,8 @@ Lõi xử lý viết bằng Rust: Đọc trực tiếp thông số hệ thống 
 🧠 100% On-Device AI: Analyzes 7 RAM, CPU, and Swap metrics plus your hardware profile (Phone, Low-RAM, Android TV/Box) to auto-adjust optimization levels. No manual sliders needed!
 AI tự động 100% On-Device: Tự phân tích 7 chỉ số RAM, CPU, Swap và nhận diện phần cứng để tự đưa ra mức tối ưu phù hợp nhất. Không cần kéo thanh trượt thủ công!
 
-🔋 Cool & Battery-Friendly (v1.4.0): Smartly slows down background scans when the screen is off (up to every 4 mins) with built-in cooldowns to prevent CPU heat loops.
-Bản 1.4.0 siêu mát máy & tiết kiệm pin: Tự động giãn nhịp quét khi tắt màn hình (lên tới 4 phút/lần), có cơ chế cooldown chống vòng lặp kill-restart gây nóng máy.
+🔋 Cool & Battery-Friendly: Smartly slows down background scans when the screen is off (up to every 4 mins) with built-in cooldowns to prevent CPU heat loops.
+Bản siêu mát máy & tiết kiệm pin: Tự động giãn nhịp quét khi tắt màn hình (lên tới 4 phút/lần), có cơ chế cooldown chống vòng lặp kill-restart gây nóng máy.
 
 🛡️ 3-Layer Anti-Kill Protection: Combines Foreground Service + WorkManager + Account Sync with built-in OEM autostart guides.
 3 lớp chống bị OEM kill: Kết hợp Foreground Service + WorkManager + Account Sync cùng hướng dẫn mở quyền tự khởi động chuẩn cho từng hãng máy.
