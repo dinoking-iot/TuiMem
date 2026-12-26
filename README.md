@@ -4,7 +4,11 @@
  📱⚡Tired of cleaner apps that drain your battery, heat up your phone, or get killed by Xiaomi, Samsung, OPPO, or vivo after a few minutes? TuiMem is built to solve that.
 Bạn từng dùng các app dọn rác nhưng càng dùng máy càng nóng, hao pin, hoặc bị hệ thống (Xiaomi, Samsung, OPPO, vivo...) tự động đóng mất sau vài phút? TuiMem sinh ra để giải quyết triệt để vấn đề này.
 
+---
+
 ✨ Key Highlights / Điểm nổi bật:
+
+---
 
 🦀 Native Rust Core (.so): Reads system stats directly from /proc at lightning speed (~1.78 MB APK size, zero bloat).
 Lõi xử lý viết bằng Rust: Đọc trực tiếp thông số hệ thống từ /proc cực nhanh, dung lượng siêu nhẹ (~1.78 MB).
@@ -18,8 +22,12 @@ Bản siêu mát máy & tiết kiệm pin: Tự động giãn nhịp quét khi t
 🛡️ 3-Layer Anti-Kill Protection: Combines Foreground Service + WorkManager + Account Sync with built-in OEM autostart guides.
 3 lớp chống bị OEM kill: Kết hợp Foreground Service + WorkManager + Account Sync cùng hướng dẫn mở quyền tự khởi động chuẩn cho từng hãng máy.
 
+---
+
 🔒 Safe & Private: No Root required, no internet needed, no tracking, supports EN/VI languages.
 An toàn & Minh bạch: Không cần Root, không cần mạng, hỗ trợ song ngữ Anh - Việt.
+
+---
 
 👉 Download & Source Code / Tải về & Mã nguồn: 
 https://github.com/dinoking-iot/TuiMem/releases/tag/TuiMem1.4.0
