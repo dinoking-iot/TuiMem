@@ -1,7 +1,6 @@
-# 🚀 TuiMem  — Smart Android RAM & Performance Optimizer powered by Rust Core + On-Device AI!
- TuiMem  — Trợ lý dọn RAM & tối ưu Android bằng lõi Rust + AI chạy ngầm siêu tiết kiệm pin! 
+# 🚀 TuiMem  — Smart Android RAM & Performance Optimizer powered by Rust Core + On-Device AI! / TuiMem  — Trợ lý dọn RAM & tối ưu Android bằng lõi Rust + AI chạy ngầm siêu tiết kiệm pin! 
  
- 📱⚡Tired of cleaner apps that drain your battery, heat up your phone, or get killed by Xiaomi, Samsung, OPPO, or vivo after a few minutes? TuiMem is built to solve that.
+> 📱⚡Tired of cleaner apps that drain your battery, heat up your phone, or get killed by Xiaomi, Samsung, OPPO, or vivo after a few minutes? TuiMem is built to solve that.
 Bạn từng dùng các app dọn rác nhưng càng dùng máy càng nóng, hao pin, hoặc bị hệ thống (Xiaomi, Samsung, OPPO, vivo...) tự động đóng mất sau vài phút? TuiMem sinh ra để giải quyết triệt để vấn đề này.
 
 ---
