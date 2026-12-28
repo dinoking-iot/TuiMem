@@ -6,7 +6,6 @@
 > **Trình giám sát & tối ưu hiệu năng Android siêu nhẹ • Lõi Rust • AI cục bộ • Chống bị OEM đóng ngầm**
 
 [![Version](https://img.shields.io/github/v/release/dinoking-iot/tuimem?style=for-the-badge&label=Version&color=blue&display_name=release)](#version)
-
 [![Core](https://img.shields.io/badge/Core-Rust_1.100-DEA584?style=for-the-badge&logo=rust)](#architecture--kiến-trúc-hệ-thống)
 [![Android](https://img.shields.io/badge/Android-8.0+_(Target_14)-3DDC84?style=for-the-badge&logo=android)](#installation--cài-đặt)
 [![Tizen TV](https://img.shields.io/badge/Samsung_TV-Tizen_6.0+-1428A0?style=for-the-badge&logo=samsung)](#samsung-tizen-tv-widget)
