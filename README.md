@@ -1,4 +1,5 @@
-# ⚡ TuiMem
+<div align="center">
+<h1> ⚡ TuiMem </h1>
 
 > **Lightweight Android Performance Monitor & AI Optimizer • Powered by Rust • Multi-OEM Anti-Kill**
 
@@ -9,6 +10,8 @@
 [![Android](https://img.shields.io/badge/Android-8.0+_(Target_14)-3DDC84?style=for-the-badge&logo=android)](#installation--cài-đặt)
 [![Tizen TV](https://img.shields.io/badge/Samsung_TV-Tizen_6.0+-1428A0?style=for-the-badge&logo=samsung)](#samsung-tizen-tv-widget)
 [![No Root](https://img.shields.io/badge/Root-Not_Required-FF6D00?style=for-the-badge&logo=shield)](#)
+
+</p></div>
 
 ---
 
