@@ -34,28 +34,6 @@
 | **📱 Home Widget & Whitelist** | Live home screen widget showing RAM %, AI score, and level; interactive modal to customize protected apps; full EN/VI bilingual UI. | Widget màn hình chính hiển thị trực quan % RAM và điểm AI; danh sách loại trừ (Whitelist) tùy chỉnh dễ dàng; hỗ trợ song ngữ Anh – Việt. |
 | **🔄 Built-in Update Checker** | Quietly checks GitHub Releases (`dinoking-iot/TuiMem`) and notifies you only when a newer version is available. | Tự động kiểm tra bản phát hành mới từ GitHub Releases và chỉ hiển thị nút cập nhật khi có phiên bản mới hơn. |
 
----
-
-## 🏗️ Architecture / Kiến trúc hệ thống
-
-```text
-┌───────────────────────────────────────────────────────────────────┐
-│                      Android Layer (Kotlin)                       │
-│  • MainActivity (Jetpack Compose UI, AI Score Chart, Whitelist)   │
-│  • TuimemService (Adaptive ForegroundService, GameDetector)       │
-│  • Survival Watchdogs: BootReceiver + WorkManager + AccountSync   │
-│  • AntiKillManager (OEM Autostart & Battery Whitelist Intents)    │
-└─────────────────────────────────┬─────────────────────────────────┘
-                                  │ JNI Bridge (libtuimem_core.so)
-                                  ▼
-┌───────────────────────────────────────────────────────────────────┐
-│                    Rust Core (arm64-v8a / armv7)                  │
-│  • monitor.rs   ─► Zero-bloat /proc kernel metrics reader         │
-│  • ai.rs        ─► 7-feature extraction + linear scoring (0-100)  │
-│  • optimizer.rs ─► Smart action planner (TRIM / KILL / AGGRESSIVE)│
-└───────────────────────────────────────────────────────────────────┘
-```
-
 🚀 Installation / Cài đặt
 
 
