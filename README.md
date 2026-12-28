@@ -75,7 +75,7 @@
 
 • Safe API Policy / Chính sách API: Uses standard Android background APIs without touching active apps or system files. (Chỉ dùng API nền chuẩn của Android, không can thiệp ứng dụng đang mở hay tệp hệ thống.)
 
-• Issue Reports / Báo cáo sự cố: Share device feedback with the community at facebook.com. (Gửi phản hồi thiết bị cho nhóm hỗ trợ tại facebook.com.)
+• Issue Reports / Báo cáo sự cố: Share device feedback with the community at facebook.com/biglinuxviet. (Gửi phản hồi thiết bị cho nhóm hỗ trợ tại facebook.com.)
 
 ---
 
