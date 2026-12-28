@@ -36,6 +36,8 @@
 
 ## ✨ Key Features / Tính năng nổi bật
 
+---
+
 | Feature / Tính năng | 🇬🇧 English Description | 🇻🇳 Mô tả Tiếng Việt |
 | :--- | :--- | :--- |
 | **🦀 Native Rust Core** | Directly parses `/proc/meminfo`, `/proc/stat`, and `/proc/<pid>/stat` with zero bloat, minimal syscalls, and ultra-low battery footprint. | Đọc trực tiếp `/proc/meminfo`, `/proc/stat` và `/proc/<pid>/stat` bằng Rust thuần, giảm một nửa số lần gọi hệ thống, cực kỳ nhẹ và mát máy. |
@@ -46,17 +48,28 @@
 | **📱 Home Widget & Whitelist** | Live home screen widget showing RAM %, AI score, and level; interactive modal to customize protected apps; full EN/VI bilingual UI. | Widget màn hình chính hiển thị trực quan % RAM và điểm AI; danh sách loại trừ (Whitelist) tùy chỉnh dễ dàng; hỗ trợ song ngữ Anh – Việt. |
 | **🔄 Built-in Update Checker** | Quietly checks GitHub Releases (`dinoking-iot/TuiMem`) and notifies you only when a newer version is available. | Tự động kiểm tra bản phát hành mới từ GitHub Releases và chỉ hiển thị nút cập nhật khi có phiên bản mới hơn. |
 
+---
+
 🚀 Installation / Cài đặt
 
+---
 
 📱 Android Phones & Android TV / TV Box
 
 1. Download tuimem.apk from the Releases page (Android 8.0+, Target SDK 34).
+   
 2. Install the APK and grant Notification permission (required on Android 13+ to keep the monitoring service alive).
+
 3. Open TuiMem, toggle AI Auto Optimization ON, and tap the Battery Optimization & Autostart buttons once to whitelist the app on your device (especially on Xiaomi, OPPO, vivo, realme, and Huawei)
 
+-+-
 
 📄 Disclaimer & Credits / Lưu ý & Tác giả
 
+---
+
 • Safe & Standard APIs Only: TuiMem only uses Android's official ActivityManager.killBackgroundProcesses() API. It never touches foreground apps, system processes, or requires root access.
-• Author: Designed & developed by dinoking • facebook.com/biglinuxviet
+
+• Author: Designed & developed by dinoking 
+
+• facebook.com/biglinuxviet
