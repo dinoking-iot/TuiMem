@@ -10,6 +10,18 @@
 [![Tizen TV](https://img.shields.io/badge/Samsung_TV-Tizen_6.0+-1428A0?style=for-the-badge&logo=samsung)](#samsung-tizen-tv-widget)
 [![No Root](https://img.shields.io/badge/Root-Not_Required-FF6D00?style=for-the-badge&logo=shield)](#)
 
+---
+
+📱 Screenshots / Giao diện thực tế
+
+<p align="center">
+<img src="./tuimem1.png" width="300" alt="Tuicam Screenshot 1" />
+<img src="./tuimem2.png" width="300" alt="Tuicam Screenshot 2" />
+<img src="./tuimem3.png" width="300" alt="Tuicam Screenshot 3" />
+</p>
+
+---
+
 [📥 **Download Latest APK **](https://github.com/dinoking-iot/TuiMem/releases/latest) 
 
 ---
