@@ -69,4 +69,4 @@
 📄 Disclaimer & Credits / Lưu ý & Tác giả
 
 • Safe & Standard APIs Only: TuiMem only uses Android's official ActivityManager.killBackgroundProcesses() API. It never touches foreground apps, system processes, or requires root access.
-• Author: Designed & developed by dinoking • facebook.+com/biglinuxviet
+• Author: Designed & developed by dinoking • facebook.com/biglinuxviet
