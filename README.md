@@ -11,7 +11,7 @@
 [![Tizen TV](https://img.shields.io/badge/Samsung_TV-Tizen_6.0+-1428A0?style=for-the-badge&logo=samsung)](#samsung-tizen-tv-widget)
 [![No Root](https://img.shields.io/badge/Root-Not_Required-FF6D00?style=for-the-badge&logo=shield)](#)
 
-</p></div>
+</div>
 
 ---
 
