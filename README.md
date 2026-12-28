@@ -1,87 +1,72 @@
-<div align="center">
-  <h1>🚀 TuiMem</h1>
-  <p>
-    <img src="https://img.shields.io/badge/Platform-Android_5.0--16-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Platform" />
-    <img src="https://img.shields.io/badge/Core-Rust_%2B_On--Device_AI-DEA584?style=for-the-badge&logo=rust&logoColor=white" alt="Core" />
-    <img src="https://img.shields.io/badge/Version-v1.4.0-blue?style=for-the-badge" alt="Version" />
-    <img src="https://img.shields.io/badge/Size-~1.78_MB_APK-brightgreen?style=for-the-badge" alt="Size" />
-    <img src="https://img.shields.io/badge/Root-Not_Required-orange?style=for-the-badge" alt="Root" />
-  </p>
-</div>
+# ⚡ TuiMem
 
-> **EN:** A lightweight Android memory and speed optimizer combining a Rust core with local AI to keep devices cool and save battery without root.
+> **Lightweight Android Performance Monitor & AI Optimizer • Powered by Rust • Multi-OEM Anti-Kill**
 
-> **VI:** Công cụ dọn bộ nhớ và tăng tốc Android gọn nhẹ, kết hợp lõi Rust với AI cục bộ giúp máy luôn mát và tiết kiệm pin mà không cần root.
+> **Trình giám sát & tối ưu hiệu năng Android siêu nhẹ • Lõi Rust • AI cục bộ • Chống bị OEM đóng ngầm**
 
----
+[![Version](https://img.shields.io/badge/Version-v1.4.2-00C853?style=for-the-badge&logo=github)](https://github.com/dinoking-iot/TuiMem/releases)
+[![Core](https://img.shields.io/badge/Core-Rust_1.100-DEA584?style=for-the-badge&logo=rust)](#architecture--kiến-trúc-hệ-thống)
+[![Android](https://img.shields.io/badge/Android-8.0+_(Target_14)-3DDC84?style=for-the-badge&logo=android)](#installation--cài-đặt)
+[![Tizen TV](https://img.shields.io/badge/Samsung_TV-Tizen_6.0+-1428A0?style=for-the-badge&logo=samsung)](#samsung-tizen-tv-widget)
+[![No Root](https://img.shields.io/badge/Root-Not_Required-FF6D00?style=for-the-badge&logo=shield)](#)
 
-## 📱 Screenshots / Giao diện thực tế
-
-<p align="center">
-  <img src="./tuimem1.png" width="300" alt="TuiMem Screenshot 1" />
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="./tuimem2.png" width="300" alt="TuiMem Screenshot 2" />
-</p>
+[📥 **Download Latest APK **](https://github.com/dinoking-iot/TuiMem/releases/latest) 
 
 ---
 
-## 📊 Technical Specs / Thông số kỹ thuật
+## 🌟 Overview / Tổng quan
 
-- **Platform / Nền tảng:** Android (Phones, Low-RAM, TV/Box)
-  
-- **Core / Lõi xử lý:** Rust native library (`.so`) + Local AI
+🇬🇧 **TuiMem** is an ultra-lightweight (~1.88 MB) Android memory and performance optimizer inspired by Samsung Memory Guardian, rebuilt from the ground up with a **Rust native core** and **on-device AI**. Unlike traditional cleaners that drain battery with aggressive kill loops, TuiMem reads kernel stats directly via `/proc`, predicts RAM spikes before lag happens, and survives aggressive background killers on Xiaomi, OPPO, vivo, Samsung, and Huawei without requiring Root.
 
-  
-- **Size / Dung lượng:** ~1.78 MB APK
-
-- **Anti-Kill / Giữ nền:** 3 layers (Foreground Service, WorkManager, Account Sync)
-
-- **Root / Quyền hệ thống:** Not required (Không cần root)
+🇻🇳 **TuiMem** là ứng dụng giám sát và tối ưu hiệu năng Android siêu nhẹ (~1.88 MB), lấy cảm hứng từ Samsung Memory Guardian nhưng được tái thiết kế hoàn toàn với **lõi xử lý Rust** và **AI chạy cục bộ (on-device)**. Thay vì dọn dẹp thô bạo gây nóng máy và hao pin, TuiMem đọc trực tiếp thông số nhân qua `/proc`, dự đoán xu hướng tràn RAM trước khi giật lag và bám trụ bền bỉ trước trình quản lý pin khắc nghiệt của Xiaomi, OPPO, vivo, Samsung, Huawei mà **không cần Root**.
 
 ---
 
-## ✨ Key Highlights / Điểm nổi bật
+## ✨ Key Features / Tính năng nổi bật
 
-- **Rust Speed / Lõi Rust siêu nhẹ:** Reads live hardware data directly from `/proc` with minimal memory footprint. *(Đọc trực tiếp thông số phần cứng từ `/proc` ở tốc độ cao với dung lượng gói cài đặt cực nhỏ.)*
-  
-- **On-Device AI / AI tự động hoàn toàn:** Checks 7 RAM, CPU, and Swap metrics alongside hardware type to tune optimization automatically. *(Tự đánh giá 7 chỉ số RAM, CPU, Swap cùng loại thiết bị để tự động điều chỉnh mức dọn dẹp mà không cần chỉnh tay.)*
-
-- **Battery Saver / Mát máy & tiết kiệm pin:** Slows background checks to every 4 minutes when the screen turns off and uses cooldown timers to stop restart loops. *(Tự giãn nhịp quét lên 4 phút khi tắt màn hình và dùng bộ đếm hạ nhiệt để ngăn vòng lặp khởi động lại gây nóng máy.)*
-
-- **Anti-Kill Guard / Chống tắt ngầm 3 lớp:** Pairs three background services with step-by-step autostart guides for popular phone brands. *(Kết hợp ba dịch vụ chạy nền cùng hướng dẫn cấp quyền tự khởi động cho các hãng điện thoại phổ biến.)*
-
-- **Offline & Private / Không cần mạng:** Runs locally with zero tracking, no internet access, and full English/Vietnamese menus. *(Chạy hoàn toàn ngoại tuyến, không theo dõi người dùng, không cần mạng và hỗ trợ song ngữ Anh - Việt.)*
-
----
-
-## 🚀 Installation Guide / Hướng dẫn cài đặt
-
-1. **Download APK / Tải gói cài đặt:** Get the latest release file from the **Releases** menu on the right sidebar. *(Tải tệp cài đặt mới nhất tại mục Releases ở cột bên phải.)*
-  
-2. **Allow Install / Cấp quyền cài đặt:** Turn on installation from unknown sources when prompted by Android. *(Cho phép cài ứng dụng từ nguồn không xác định khi hệ thống hỏi.)*
-
-   
-3. **Enable Autostart / Bật tự khởi động:** Follow the built-in brand guide inside the app so Android keeps it active in the background. *(Làm theo hướng dẫn theo hãng máy ngay trong ứng dụng để hệ thống không tự đóng tiến trình chạy ngầm.)*
+| Feature / Tính năng | 🇬🇧 English Description | 🇻🇳 Mô tả Tiếng Việt |
+| :--- | :--- | :--- |
+| **🦀 Native Rust Core** | Directly parses `/proc/meminfo`, `/proc/stat`, and `/proc/<pid>/stat` with zero bloat, minimal syscalls, and ultra-low battery footprint. | Đọc trực tiếp `/proc/meminfo`, `/proc/stat` và `/proc/<pid>/stat` bằng Rust thuần, giảm một nửa số lần gọi hệ thống, cực kỳ nhẹ và mát máy. |
+| **🧠 Hands-Free On-Device AI** | 7-feature linear regression model (~100 bytes of weights) calculates system pressure, auto-tunes optimization levels (capped at 95%), and visualizes a 40-point score history chart. | Mô hình hồi quy tuyến tính 7 đặc trưng (~100 byte) tự tính toán áp lực hệ thống, tự động điều chỉnh mức tối ưu (tối đa 95%) và vẽ biểu đồ lịch sử 40 lần quét. |
+| **🔋 Thermal & Battery Guard** | Adaptive polling intervals (20s–60s screen-on; 240s screen-off emergency-only mode) with strict cooldowns (3–10 mins) and zero `System.gc()` abuse. | Tự giãn nhịp quét theo trạng thái màn hình (20–60s khi sáng; 240s khi tắt màn hình), có thời gian nghỉ (cooldown 3–10 phút) để chống vòng lặp kill gây nóng máy. |
+| **🎮 Smart Game Mode** | Automatically detects foreground games via `GameDetector` and pauses background cleanup so your gaming session never stutters. | Tự động nhận diện game đang chạy (`GameDetector`) và tạm ngưng dọn nền để giữ FPS ổn định, hiển thị huy hiệu **GAME** trên UI và Widget. |
+| **🛡️ 3-Layer Anti-Kill Survival** | Combines Foreground Service (`START_STICKY`), 15-min `WorkManager` watchdog, and hidden `Account Sync` + 1-tap OEM Autostart/Battery whitelist shortcuts. | Kết hợp 3 lớp giữ sống độc lập (Foreground Service + WorkManager 15 phút + Account Sync) kèm nút mở nhanh cài đặt Tự khởi động/Bỏ tối ưu pin cho từng hãng. |
+| **📱 Home Widget & Whitelist** | Live home screen widget showing RAM %, AI score, and level; interactive modal to customize protected apps; full EN/VI bilingual UI. | Widget màn hình chính hiển thị trực quan % RAM và điểm AI; danh sách loại trừ (Whitelist) tùy chỉnh dễ dàng; hỗ trợ song ngữ Anh – Việt. |
+| **🔄 Built-in Update Checker** | Quietly checks GitHub Releases (`dinoking-iot/TuiMem`) and notifies you only when a newer version is available. | Tự động kiểm tra bản phát hành mới từ GitHub Releases và chỉ hiển thị nút cập nhật khi có phiên bản mới hơn. |
 
 ---
 
-<div align="center">
-  <a href="https://github.com/dinoking-iot/TuiMem/releases/latest">
-    <img src="https://img.shields.io/badge/DOWNLOAD_LATEST_APK-GitHub_Releases-2ea44f?style=for-the-badge&logo=github&logoColor=white" alt="Download Latest APK" />
-  </a>
-</div>
+## 🏗️ Architecture / Kiến trúc hệ thống
+
+```text
+┌───────────────────────────────────────────────────────────────────┐
+│                      Android Layer (Kotlin)                       │
+│  • MainActivity (Jetpack Compose UI, AI Score Chart, Whitelist)   │
+│  • TuimemService (Adaptive ForegroundService, GameDetector)       │
+│  • Survival Watchdogs: BootReceiver + WorkManager + AccountSync   │
+│  • AntiKillManager (OEM Autostart & Battery Whitelist Intents)    │
+└─────────────────────────────────┬─────────────────────────────────┘
+                                  │ JNI Bridge (libtuimem_core.so)
+                                  ▼
+┌───────────────────────────────────────────────────────────────────┐
+│                    Rust Core (arm64-v8a / armv7)                  │
+│  • monitor.rs   ─► Zero-bloat /proc kernel metrics reader         │
+│  • ai.rs        ─► 7-feature extraction + linear scoring (0-100)  │
+│  • optimizer.rs ─► Smart action planner (TRIM / KILL / AGGRESSIVE)│
+└───────────────────────────────────────────────────────────────────┘
+```
+
+🚀 Installation / Cài đặt
 
 
----
+📱 Android Phones & Android TV / TV Box
 
-## 🤝 Community & Feedback / Cộng đồng & Phản hồi
+1. Download tuimem.apk from the Releases page (Android 8.0+, Target SDK 34).
+2. Install the APK and grant Notification permission (required on Android 13+ to keep the monitoring service alive).
+3. Open TuiMem, toggle AI Auto Optimization ON, and tap the Battery Optimization & Autostart buttons once to whitelist the app on your device (especially on Xiaomi, OPPO, vivo, realme, and Huawei)
 
-- **Developer / Tác giả:** dinoking
-  
-- **Website / Trang chủ:** [dinoking-iot.github.io/TuiMem](https://dinoking-iot.github.io/TuiMem/)
-  
-- **Feedback / Báo cáo lỗi:** Open a report in the **Issues** tab on GitHub to share test results from your device. *(Gửi phản hồi về thiết bị của bạn hoặc tạo báo cáo tại mục Issues trên GitHub.)*
 
----
+📄 Disclaimer & Credits / Lưu ý & Tác giả
 
-*If you find this project helpful, please click **Star** at the top to support future updates! / Nếu thấy dự án hữu ích, hãy nhấn **Star** ở góc trên để ủng hộ các bản cập nhật tiếp theo!*
+• Safe & Standard APIs Only: TuiMem only uses Android's official ActivityManager.killBackgroundProcesses() API. It never touches foreground apps, system processes, or requires root access.
+• Author: Designed & developed by dinoking • facebook.+com/biglinuxviet
