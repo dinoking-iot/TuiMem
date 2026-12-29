@@ -1,82 +1,44 @@
-<div align="center">
-<h1>⚡ TuiMem</h1>
-<p>
-<img src="https://img.shields.io/badge/Platform-Android_8.0%2B_(Target_14)-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Platform" />
-<img src="https://img.shields.io/badge/Core-Rust_Native-DEA584?style=for-the-badge&logo=rust&logoColor=white" alt="Core" />
-<img src="https://img.shields.io/github/v/release/dinoking-iot/TuiMem?style=for-the-badge&label=Version&color=blue&display_name=release" alt="Version" />
-<img src="https://img.shields.io/badge/Smart_TV-Tizen_6.0%2B-1428A0?style=for-the-badge&logo=samsung&logoColor=white" alt="Tizen TV" />
-<img src="https://img.shields.io/badge/Root-Not_Required-orange?style=for-the-badge" alt="Root" />
-</p>
-</div>
+# 🚀 TuiMem — AI-Powered Android Performance & Memory Optimizer (Rust Core)
+### Ứng dụng giám sát & tối ưu hiệu năng Android | Lõi Rust | AI On-Device | Chống bị OEM Kill
 
-> EN: A ~1.88 MB Android RAM and speed tool built with a Rust core and local AI to predict lag and resist background app killers across major phone brands
-
-> VI: Công cụ theo dõi và dọn bộ nhớ Android gọn nhẹ (~1.88 MB) dùng lõi Rust cùng AI cục bộ để dự đoán giật lag và giữ tiến trình sống trên nhiều hãng máy 
+> **Lightweight, root-free performance guardian inspired by Samsung Memory Guardian, rebuilt from scratch with a native Rust core, on-device AI scoring, and multi-OEM anti-kill protection.**
+>
+> *Trình giám sát & tối ưu hiệu năng siêu nhẹ, không cần root, lấy cảm hứng từ Samsung Memory Guardian nhưng được tái tạo với lõi Rust thuần túy, AI chấm điểm trực tiếp trên máy và cơ chế chống tắt ngầm đa hãng.*
 
 ---
 
-## 📱 Screenshots / Giao diện thực tế
+## ✨ Key Highlights / Điểm nổi bật chính
 
-<p align="center">
-<img src="./tuimem1.png" width="260" alt="TuiMem Screenshot 1" />
-<img src="./tuimem2.png" width="260" alt="TuiMem Screenshot 2" />
-<img src="./tuimem3.png" width="260" alt="TuiMem Screenshot 3" />
-</p>
+* 🦀 **Native Rust Core (`libtuimem_core.so`) / Lõi Rust hiệu năng cao:**
+  Reads `/proc/meminfo`, `/proc/stat`, and `/proc/<pid>/stat` directly via JNI for ultra-fast scanning with minimal battery drain (~420KB binary).
+  *Đọc trực tiếp thông số hệ thống từ `/proc` qua JNI giúp quét cực nhanh, siêu nhẹ và tiết kiệm pin tối đa (~420KB).*
 
----
+* 🧠 **100% On-Device AI / AI chạy hoàn toàn ngoại tuyến:**
+  Extracts 7 real-time system features (RAM usage, RAM rising trend, CPU, swap, load, process count, top RSS) to compute a `0–100` pressure score and dynamically adjust optimization levels (`8%–95%`) without manual sliders.
+  *Trích xuất 7 đặc trưng hệ thống theo thời gian thực để chấm điểm áp lực `0–100` và tự động quyết định mức tối ưu (`8%–95%`) mà không cần thanh trượt thủ công.*
 
-## 📊 Technical Specs / Thông số kỹ thuật
+* 🛡️ **3-Layer Anti-Kill Architecture / Cơ chế giữ sống 3 lớp:**
+  Combines Foreground Service (`START_STICKY`), WorkManager (15-min watchdog), and Account Sync Adapter, paired with one-tap OEM autostart & battery optimization guides (Xiaomi, Samsung, OPPO, realme, vivo, Huawei).
+  *Kết hợp 3 kênh giữ sống độc lập cùng hướng dẫn mở quyền tự khởi động/bỏ tối ưu pin trực tiếp cho từng hãng OEM.*
 
-• OS Support / Hệ điều hành: Android 8.0+ (Target 14) & Tizen TV 6.0+ 
+* 🔋 **Smart Thermal & Battery Guard / Bảo vệ pin & chống nóng thông minh:**
+  Adapts scan intervals by screen state (`20s–60s` screen-on, `240s` screen-off), enforces kill cooldowns, pauses during active gaming (`GameDetector`) or hotspot usage, and skips unnecessary `System.gc()` bursts.
+  *Tự giãn nhịp quét khi tắt màn hình, giới hạn tần suất dọn nền, tạm dừng khi chơi game hoặc phát Wi-Fi để tránh nóng máy và hao pin.*
 
-• Package Size / Dung lượng gói: ~1.88 MB 
+* 📊 **24h Self-Diagnostic Ops Log & Home Widget / Nhật ký tự chẩn đoán 24h & Widget:**
+  Tracks unexpected reboots (`boot_id`), battery voltage drops, thermal spikes, and top foreground apps locally for 24 hours with one-tap clipboard copy, plus a clean Home Screen Widget and AI Score History chart.
+  *Ghi nhận sự cố khởi động lại, sụt áp pin, quá nhiệt trong 24h để sao chép chẩn đoán nhanh, đi kèm Widget màn hình chính và biểu đồ lịch sử điểm AI.*
 
-• Core Engine / Lõi xử lý: Native Rust (`/proc` parser) + Local AI (~100 bytes)
-
-• Root Access / Quyền hệ thống: Not required (Không cần root) 
-
----
-
-## ✨ Key Highlights / Điểm nổi bật
-
-• Native Rust Engine / Lõi Rust thuần: Reads `/proc` system stats directly to cut system calls in half and save battery. (Đọc thẳng thông số nhân qua `/proc` giúp giảm một nửa lệnh gọi hệ thống và tiết kiệm pin)
-
-• Local AI Scoring / Chấm điểm AI cục bộ: Uses a lightweight 7-factor model to track memory load and auto-adjust cleanup up to 95%. (Dùng mô hình 7 biến số siêu nhẹ để đo áp lực bộ nhớ và tự chỉnh mức tối ưu tối đa 95%.)
-
-• Thermal & Battery Guard / Bảo vệ nhiệt và pin: Stretches scan gaps from 20–60s when active to 240s when idle, with 3–10 minute cooldowns. (Giãn nhịp quét từ 20–60 giây lúc mở màn hình lên 240 giây khi tắt máy, kèm thời gian nghỉ 3–10 phút.)
-
-• Smart Game Mode / Chế độ chơi game: Pauses background cleaning while gaming so frame rates stay smooth. (Tự ngưng dọn nền khi phát hiện đang chơi game để giữ khung hình ổn định.)
-
-• 3-Layer Anti-Kill / Chống tắt ngầm 3 lớp: Combines a persistent service, 15-minute scheduler, and account sync with quick OEM battery shortcuts. (Kết hợp dịch vụ nền, bộ hẹn giờ 15 phút và đồng bộ tài khoản cùng lối tắt mở quyền pin cho từng hãng.)
+* 📺 **Android TV, TV Box & Samsung Tizen Companion / Hỗ trợ đa thiết bị:**
+  Auto-detects phones, Android TVs, and TV boxes to tune thresholds, and includes a dedicated Tizen Web Widget (`tuimem-samsung-tv.wgt`) for Samsung Smart TVs.
+  *Tự nhận diện điện thoại, Android TV/Box để điều chỉnh ngưỡng phù hợp, kèm gói widget Tizen riêng cho Samsung Smart TV.*
 
 ---
 
-## 🚀 Installation Guide / Hướng dẫn cài đặt
 
-1. Download Package / Tải gói cài đặt: Grab `tuimem.apk` (or `.wgt` for Samsung TV) from the Releases sidebar. (Tải tệp `tuimem.apk` hoặc `.wgt` cho TV Samsung từ mục Releases bên phải.)
+📋 Release Info & Privacy / Thông tin bản dựng & Quyền riêng tư
 
-2. Grant Permissions / Cấp quyền hoạt động: Install the file and allow notifications on Android 13+ so monitoring stays active. (Cài đặt tệp và cấp quyền thông báo trên Android 13+ để dịch vụ giám sát chạy ổn định.)
-
-3. Whitelist App / Thêm vào danh sách trắng: Turn on AI auto-tuning and use the built-in shortcuts to disable battery limits on Xiaomi, OPPO, vivo, realme, or Huawei. (Bật tự động tối ưu AI và bấm nút lối tắt trong ứng dụng để tắt giới hạn pin trên các dòng máy Trung Quốc.)
-
----
-
-<div align="center">
-<a href="https://github.com/dinoking-iot/TuiMem/releases/latest">
-<img src="https://img.shields.io/badge/DOWNLOAD_LATEST_APK-GitHub_Releases-2ea44f?style=for-the-badge&logo=github&logoColor=white" alt="Download Latest APK" />
-</a>
-</div>
-
----
-
-🤝 Community & Feedback / Cộng đồng & Phản hồi
-
-• Developer / Tác giả: dinoking 
-
-• Safe API Policy / Chính sách API: Uses standard Android background APIs without touching active apps or system files. (Chỉ dùng API nền chuẩn của Android, không can thiệp ứng dụng đang mở hay tệp hệ thống.)
-
-• Issue Reports / Báo cáo sự cố: Share device feedback with the community at facebook.com/biglinuxviet. (Gửi phản hồi thiết bị cho nhóm hỗ trợ tại facebook.com.)
-
----
-
-If you find this project helpful, please click Star at the top to support future updates! / Nếu thấy dự án hữu ích, hãy nhấn Star ở góc trên để ủng hộ các bản cập nhật tiếp theo!
+• Latest Version / Phiên bản mới nhất:(minSdk 26 / Android 8.0+ → targetSdk 34 / Android 14)
+• No Root Required / Không cần Root: Uses standard ActivityManager.killBackgroundProcesses() APIs only.
+• Privacy First / Bảo mật tuyệt đối: No READ_LOGS, no user data collection; INTERNET permission is used strictly to check GitHub Releases for app updates.
+💡 Author / Tác giả: Design by dinoking — facebook.com/biglinuxviet
