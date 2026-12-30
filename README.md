@@ -35,8 +35,6 @@
 
 • Architecture / Kiến trúc: arm64-v8a & armeabi-v7a (`libtuimem_core.so` ~420KB / ~320KB)
 
-• Current Version / Phiên bản hiện tại: v1.6.2 (versionCode 24) | Core: `tuimem-core 1.4.1 (rust)`
-
 • Package Size / Dung lượng: ~1.9 MB
 
 • Companion Widget / Tiện ích TV: Samsung Tizen TV 6.0+ (`tuimem-samsung-tv.wgt`)
