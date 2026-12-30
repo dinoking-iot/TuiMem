@@ -1,42 +1,45 @@
 <div align="center">
 <h1>🧠 TuiMem</h1>
 <p>
-<img src="https://img.shields.io/badge/Platform-Android_7.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Platform" />
-<img src="https://img.shields.io/badge/Optimization-Memory_%2B_RAM-DEA584?style=for-the-badge&logo=speedtest&logoColor=white" alt="Optimization" />
+<img src="https://img.shields.io/badge/Platform-Android_8.0--16-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Platform" />
+<img src="https://img.shields.io/badge/Core-Rust_1.100_%2B_Kotlin-DEA584?style=for-the-badge&logo=rust&logoColor=white" alt="Core" />
 <img src="https://img.shields.io/github/v/release/dinoking-iot/TuiMem?style=for-the-badge&label=Version&color=blue&display_name=release" alt="Version" />
-<img src="https://img.shields.io/badge/Arch-Universal_4_ABIs-brightgreen?style=for-the-badge" alt="Arch" />
+<img src="https://img.shields.io/badge/Arch-arm64--v8a_%7C_armeabi--v7a-brightgreen?style=for-the-badge" alt="Arch" />
 <img src="https://img.shields.io/badge/Root-Not_Required-orange?style=for-the-badge" alt="Root" />
 </p>
 </div>
 
+> EN: A lightweight Android performance monitoring and memory optimization app powered by a Rust core, on-device AI scoring, and multi-layer anti-kill protection—no root required.
 
-> EN: A lightweight memory management utility for Android designed to reclaim background RAM, prevent system lag, and maintain smooth device performance.
-
-> VI: Tiện ích quản lý bộ nhớ gọn nhẹ cho Android, giúp giải phóng RAM chạy ngầm, ngăn chặn giật lag và duy trì hiệu năng mượt mà cho thiết bị.
+> VI: Ứng dụng giám sát hiệu năng và tối ưu bộ nhớ gọn nhẹ cho Android, sử dụng lõi Rust đọc trực tiếp `/proc`, AI chấm điểm on-device và 3 lớp chống bị hệ thống đóng ngầm—không cần root.
 
 ---
 
 ## 📱 Screenshots / Giao diện thực tế
 
 <p align="center">
-<img src="./tuimem1.png" width="300" alt="TuiMem Main Interface" />
+<img src="./1.png" width="300" alt="TuiMem Main Interface" />
 
-<img src="./tuimem2.png" width="300" alt="TuiMem Memory Stats" />
+<img src="./2.png" width="300" alt="TuiMem Stats & Profile" />
 
-<img src="./tuimem3.png" width="300" alt="TuiMem Memory Stats" />
+<img src="./3.png" width="300" alt="TuiMem Stats & Profile" />
 
-<img src="./tuimem4.png" width="300" alt="TuiMem Memory Stats" />
+<img src="./4.png" width="300" alt="TuiMem Stats & Profile" />
 </p>
 
 ---
 
 ## 📊 Technical Specs / Thông số kỹ thuật
 
-• OS Support / Hệ điều hành: Android 7.0 trở lên
+• OS Support / Hệ điều hành: Android 8.0+ (minSdk 26, targetSdk 34)
 
-• Architecture / Kiến trúc: Universal (4 ABIs)
+• Architecture / Kiến trúc: arm64-v8a & armeabi-v7a (`libtuimem_core.so` ~420KB / ~320KB)
 
-• Memory Engine / Cơ chế quét: Real-time RAM monitoring & background process management
+• Current Version / Phiên bản hiện tại: v1.6.2 (versionCode 24) | Core: `tuimem-core 1.4.1 (rust)`
+
+• Package Size / Dung lượng: ~1.9 MB
+
+• Companion Widget / Tiện ích TV: Samsung Tizen TV 6.0+ (`tuimem-samsung-tv.wgt`)
 
 • Root Access / Quyền hệ thống: Not required (Không cần root)
 
@@ -44,25 +47,25 @@
 
 ## ✨ Key Highlights / Điểm nổi bật
 
-• Smart RAM Reclaim / Giải phóng RAM thông minh: Identifies and terminates idle background processes without affecting active user tasks. (Tự động nhận diện và giải phóng tài nguyên từ các tiến trình không cần thiết nhưng không làm ảnh hưởng đến ứng dụng đang dùng.)
+• Rust `/proc` Core / Lõi Rust đọc trực tiếp `/proc`: Reads `/proc/meminfo`, `/proc/stat`, `/proc/loadavg`, and `/proc/<pid>/stat` directly for fast monitoring with minimal battery overhead. (Đọc trực tiếp từ hệ thống giúp quét nhanh, ít tốn pin và giảm số lần gọi syscall.)
 
-• Low Footprint / Tài nguyên tối thiểu: Built with minimal background overhead to ensure the cleaner itself does not consume device battery or memory. (Xây dựng với mức tiêu thụ tài nguyên tối thiểu, đảm bảo công cụ dọn dẹp không gây hao pin hay chiếm dụng RAM.)
+• On-Device AI Auto Level / AI tự động điều phối on-device: Uses a 7-feature linear model (`ram_used`, `ram_trend`, `cpu`, `swap_used`, `load_norm`, `proc_count_norm`, `top_rss_norm`) to calculate a 0–100 score and auto-adjust the optimization level (capped at 95%) without manual sliders. (Tự tính điểm 0–100 và điều chỉnh mức tối ưu tối đa 95% dựa trên áp lực thực tế và hồ sơ phần cứng.)
 
-• Lag Prevention / Chống giật lag hệ thống: Schedules automatic memory sweeps during device idle states to keep the system responsive. (Lên lịch quét bộ nhớ tự động khi thiết bị rảnh, giữ cho hệ thống luôn phản hồi nhanh nhạy.)
+• 3-Layer Anti-Kill / Chống bị OEM đóng 3 lớp: Combines Foreground Service (`START_STICKY`), WorkManager (15-min backup), and Account Sync Adapter, plus direct shortcuts for OEM autostart and battery whitelist settings. (Kết hợp Foreground Service, WorkManager và Account Sync cùng hướng dẫn bật tự khởi động cho Xiaomi, Samsung, OPPO, vivo, Huawei.)
 
-• Safe Whitelisting / Danh sách loại trừ an toàn: Allows users to pin essential apps (messaging, music) to prevent accidental closure. (Cho phép ghim các ứng dụng quan trọng như nhắn tin, nghe nhạc để tránh bị đóng nhầm.)
+• Battery & Thermal Guard / Bảo vệ pin & chống nóng: Adjusts scan intervals by screen state (20–60s screen on, 240s screen off on phones, 30s/180s on TV/box), enforces kill cooldowns, pauses during games or high heat (≥38°C / severe thermal), and logs 24h diagnostics (`OpsLogger`) for copy-paste reporting. (Giãn chu kỳ khi tắt màn hình, tạm dừng khi chơi game hoặc máy nóng, và ghi nhật ký tự chẩn đoán 24 giờ.)
 
-• Visual Telemetry / Theo dõi trực quan: Provides clear real-time indicators of available RAM and reclaimed storage space. (Cung cấp chỉ số trực quan theo thời gian thực về dung lượng RAM khả dụng và dung lượng đã giải phóng.)
+• Screen Keep-Awake & Extras / Giữ màn hình sáng & Tiện ích: Includes a quick notification toggle to keep the screen on (via `WRITE_SETTINGS` temporary timeout, up to 60 minutes), a home screen widget (`TuimemWidget`), manual app whitelist, 40-point AI score chart, EN/VI switcher, and GitHub Release update checker. (Hỗ trợ giữ sáng màn hình khi xem video, widget màn hình chính, danh sách loại trừ thủ công, biểu đồ điểm AI và tự kiểm tra bản mới.)
 
 ---
 
 ## 🚀 Installation Guide / Hướng dẫn cài đặt
 
-1. Download Package / Tải gói cài đặt: Grab the latest release package from the Releases section on the right sidebar. (Tải tệp cài đặt mới nhất từ mục Releases ở thanh bên phải.)
-   
-2. Allow Permissions / Cấp quyền cho phép: Enable installation from unknown sources when prompted by your device. (Bật tùy chọn cài đặt từ nguồn không xác định khi hệ thống yêu cầu.)
+1. Download Package / Tải gói cài đặt: Grab the latest `tuimem.apk` from the Releases section on the right sidebar (or install via `adb install -r tuimem.apk`). (Tải tệp `tuimem.apk` mới nhất ở mục Releases phía cột bên phải.)
 
-3. Initial Setup / Thiết lập ban đầu: Grant necessary usage or accessibility permissions if prompted to enable deep memory scanning. (Cấp quyền truy cập nếu ứng dụng yêu cầu để kích hoạt cơ chế quét bộ nhớ sâu.)
+2. Allow Permissions / Cấp quyền cho phép: Enable installation from unknown sources, grant notification permission (Android 13+), and optionally grant Usage Access (for 24h foreground logs) or `WRITE_SETTINGS` (for the screen keep-awake toggle). (Bật cài từ nguồn không xác định, cấp quyền thông báo và các quyền tùy chọn nếu dùng nhật ký/giữ sáng.)
+
+3. Anti-Kill Setup / Thiết lập chống đóng ngầm: Open the app, turn on "AI auto optimization", and use the two built-in buttons to disable battery optimization and enable OEM autostart. (Mở ứng dụng, bật tối ưu tự động và bấm 2 nút "Bỏ tối ưu pin" + "Bật tự khởi động" theo hãng máy.)
 
 ---
 
@@ -77,8 +80,10 @@
 ## 🤝 Community & Feedback / Cộng đồng & Phản hồi
 
 • Developer / Tác giả: dinoking
-• Issue Reports / Báo cáo sự cố: Share device logs and feedback with the community at https://facebook.com/biglinuxviet. (Chia sẻ nhật ký thiết bị và phản hồi với cộng đồng tại nhóm Facebook.)
+
+• Issue Reports / Báo cáo sự cố: Use the **Copy log / Sao chép log** button inside the app (24h local diagnostics, no root required) and share it with the community at https://facebook.com/biglinuxviet. (Bấm nút Sao chép log trong ứng dụng và gửi cho nhóm hỗ trợ trên Facebook.)
 
 ---
 
 If you find this project helpful, please click Star at the top to support future updates! / Nếu thấy dự án hữu ích, hãy nhấn Star ở góc trên để ủng hộ các bản cập nhật tiếp theo!
+
